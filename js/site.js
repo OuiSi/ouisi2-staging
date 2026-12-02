@@ -365,7 +365,7 @@
   }
 
   // /help (12-02, Paul: D + E + F). Every answer is a <details> inside its topic's <details>, so without script nothing
-  // is lost. This adds: search and "Show answers for" (opening the topics that match, hiding the rest), opening the
+  // is lost. This adds: search (opening the topics that match, hiding the rest; "Show answers for" came off 12-02, Paul: "overkill"), opening the
   // right topic and answer from a link (/help/#app, #ouisi-daily, #when-will-my-order-arrive: the App Store's Support
   // URL is #app), and on desktop (side list) one topic open at a time.
   var faq = document.querySelector('.help-faq');
@@ -374,16 +374,14 @@
     var qs = find('.hq'), secs = find('details.hsec'), apps = find('details.happ'), groups = find('.hgroup');
     var soon = find('.happ.soon'), navLinks = find('.hf-nav a');
     var input = document.getElementById('hf-q');
-    var chips = find('.hf-chips button');
     var countEl = faq.querySelector('.hf-count'), none = faq.querySelector('.hf-none');
     var wide = window.matchMedia('(min-width: 1000px)');
-    var who = 'all', busy = false;
+    var busy = false;
     var norm = function (t) { return t.replace(/ /g, ' ').replace(/[‘’]/g, "'").toLowerCase(); };
     var texts = qs.map(function (d) { return norm(d.textContent); });
     var counts = find('.hn').map(function (n) { return n.textContent; });
     var saved = null;   // what was open before a search or filter, put back when it is cleared
     var all = function () { return secs.concat(apps, qs); };
-    var labels = { all: '', f: 'gift buyers', t: 'teachers', l: 'libraries', c: 'memory care and therapy', s: 'stores', a: 'the apps' };
     var markNav = function () {
       navLinks.forEach(function (a) {
         var t = document.getElementById(a.getAttribute('href').slice(1));
@@ -392,20 +390,19 @@
     };
     var apply = function () {
       var q = norm(input.value.trim());
-      var active = !!q || who !== 'all';
+      var active = !!q;
       if (active && !saved) saved = all().map(function (d) { return d.open; });
       busy = true;
       var shown = 0;
       qs.forEach(function (d, i) {
-        var tags = (d.getAttribute('data-for') || '').split(' ');
-        var ok = (who === 'all' || tags.indexOf(who) >= 0) && (!q || texts[i].indexOf(q) >= 0);
+        var ok = !q || texts[i].indexOf(q) >= 0;
         d.hidden = !ok;
         if (ok) shown++;
         if (q) d.open = ok;
       });
       groups.forEach(function (g) { g.hidden = !g.querySelector('.hq:not([hidden])'); });
       apps.forEach(function (a) { var has = !!a.querySelector('.hq:not([hidden])'); a.hidden = !has; if (active) a.open = has; });
-      soon.forEach(function (x) { x.hidden = active && !(who === 'a' && !q); });
+      soon.forEach(function (x) { x.hidden = active; });
       secs.forEach(function (s) { var has = !!s.querySelector('.hq:not([hidden])'); s.hidden = !has; if (active) s.open = has; });
       find('.hn').forEach(function (n, i) {
         var box = n.closest('details');
@@ -414,11 +411,9 @@
       });
       if (!active && saved) { all().forEach(function (d, i) { d.open = saved[i]; }); saved = null; }
       faq.classList.toggle('searching', !!q);
-      faq.classList.toggle('filtering', who !== 'all');
       none.hidden = shown > 0;
       var n = shown === 1 ? '1 answer' : shown + ' answers';
-      countEl.textContent = q ? n + ' for “' + input.value.trim() + '”' + (who === 'all' ? '' : ', for ' + labels[who])
-        : (who === 'all' ? '' : n + ' for ' + labels[who]);
+      countEl.textContent = q ? n + ' for “' + input.value.trim() + '”' : '';
       busy = false;
       markNav();
     };
@@ -428,7 +423,7 @@
       if (!t || !faq.contains(t) || t.tagName !== 'DETAILS') return false;
       var sec = t.closest('details.hsec');
       busy = true;
-      if (wide.matches && !input.value.trim() && who === 'all') secs.forEach(function (s) { if (s !== sec) s.open = false; });
+      if (wide.matches && !input.value.trim()) secs.forEach(function (s) { if (s !== sec) s.open = false; });
       for (var d = t; d && d !== faq; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true;
       busy = false;
       markNav();
@@ -444,18 +439,11 @@
     // desktop: one topic at a time when someone opens one themselves
     secs.forEach(function (s) {
       s.addEventListener('toggle', function () {
-        if (!busy && s.open && wide.matches && !input.value.trim() && who === 'all') secs.forEach(function (o) { if (o !== s) o.open = false; });
+        if (!busy && s.open && wide.matches && !input.value.trim()) secs.forEach(function (o) { if (o !== s) o.open = false; });
         markNav();
       });
     });
     input.addEventListener('input', apply);
-    chips.forEach(function (c) {
-      c.addEventListener('click', function () {
-        who = c.getAttribute('data-who');
-        chips.forEach(function (o) { o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); });
-        apply();
-      });
-    });
     window.addEventListener('hashchange', function () { openTarget(location.hash.slice(1), true); });
     // a fresh visit to /help/#app (the App Store's Support URL) or one answer: the browser can't scroll into a closed topic, so scroll once it is open
     if (!(location.hash && openTarget(location.hash.slice(1), true)) && wide.matches && secs[0]) { secs[0].open = true; markNav(); }
