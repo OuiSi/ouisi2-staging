@@ -569,6 +569,7 @@ button.zoom.full{padding:0;background:none}
 .hsec .dot{width:14px;height:14px;border-radius:50%;flex:none}
 .hsec-buy .dot{background:#6ba539}.hsec-order .dot{background:#59cbe8}.hsec-returns .dot{background:#ff8d6d}
 .hsec-play .dot{background:#f9e267;box-shadow:inset 0 0 0 1px #c9b23f}.hsec-groups .dot{background:#dd7fd3}.hsec-app .dot{background:#5c88da}
+.hsub{margin:28px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink-2)}
 .hq{border-bottom:1px solid var(--line);scroll-margin-top:calc(var(--hdr-h) + 16px)}
 .hq>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;min-height:56px;padding:12px 4px;box-sizing:border-box}
 .hq>summary::-webkit-details-marker{display:none}

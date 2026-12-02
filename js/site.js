@@ -364,7 +364,7 @@
     viewer.addEventListener('click', function (e) { if (e.target === viewer || e.target.classList.contains('v-stage')) viewer.close(); });
   }
 
-  // /help: the search box and the "I'm asking as" filter (Paul, 12-01: layout A). Every answer is already in the page as a
+  // /help: the search box and the "Show answers for" filter (Paul, 12-01: layout A). Every answer is already in the page as a
   // <details>, so without this script nothing is lost: the tools stay hidden and the answers still open and close.
   var faq = document.querySelector('.help-faq');
   if (faq) {
@@ -378,7 +378,7 @@
     var norm = function (t) { return t.replace(/ /g, ' ').replace(/[‘’]/g, "'").toLowerCase(); };
     var texts = qs.map(function (d) { return norm(d.textContent); });
     var userOpen = qs.map(function (d) { return d.open; });
-    var labels = { all: '', f: 'buying a gift', t: 'teachers', l: 'libraries', c: 'memory care and therapy', s: 'stores', a: 'the OuiSi Daily app' };
+    var labels = { all: '', f: 'gift buyers', t: 'teachers', l: 'libraries', c: 'memory care and therapy', s: 'stores', a: 'the apps' };
     var apply = function () {
       var q = norm(input.value.trim());
       var shown = 0;
@@ -389,6 +389,7 @@
         if (ok) shown++;
         d.open = q && ok ? true : userOpen[i];
       });
+      [].forEach.call(faq.querySelectorAll('.hgroup'), function (g) { g.hidden = !g.querySelector('.hq:not([hidden])'); });
       secs.forEach(function (s) { s.hidden = !s.querySelector('.hq:not([hidden])'); });
       none.hidden = shown > 0;
       var n = shown === 1 ? '1 answer' : shown + ' answers';
