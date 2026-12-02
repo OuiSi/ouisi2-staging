@@ -182,6 +182,7 @@ body:has(.bar){--peek:240px}           /* the announcement bar (~60px) sits abov
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%;padding-top:8px}
 .tile{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
 .tile img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#fff}
+.tile-img{display:block;width:100%}   /* the box photo is a link to its product too, as the Shop button is (Paul, 12-02); left out of the tab order and screen readers, since the button says the same */
 .tile .h5{padding-top:6px;font-size:min(var(--h5),5.9vw)}   /* one line in a two-up tile down to 320px phones */
 .tile{container-type:inline-size}
 /* three sets: three across from 741; on phones a sideways row of bigger tiles, one and a half in view (Paul, 11-03: canvas "Bigger tiles") */
