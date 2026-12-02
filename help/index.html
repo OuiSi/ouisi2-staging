@@ -21,7 +21,7 @@
 <link rel="preload" href="../fonts/poppins-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/figtree-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/site.css?v=f1bff224">
+<link rel="stylesheet" href="../css/site.css?v=cfd730e6">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -76,49 +76,70 @@
 </div>
 <main id="main">
 <article class="help-faq">
-<h1>Help and&nbsp;FAQ</h1>
-
-<div class="hf-tools">
+<div class="hf-head">
+  <h1>Help and&nbsp;FAQ</h1>
   <div class="hf-search">
     <label for="hf-q" class="vh">Search the answers</label>
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
     <input id="hf-q" type="search" placeholder="Search the answers" autocomplete="off">
   </div>
-  <p class="hf-ask" id="hf-ask">Show answers&nbsp;for</p>
-  <div class="hf-chips" role="group" aria-labelledby="hf-ask">
-    <button type="button" data-who="all" aria-pressed="true">Everyone</button>
-    <button type="button" data-who="f" aria-pressed="false">Gift buyers</button>
-    <button type="button" data-who="t" aria-pressed="false">Teachers</button>
-    <button type="button" data-who="l" aria-pressed="false">Libraries</button>
-    <button type="button" data-who="c" aria-pressed="false">Memory care and therapy</button>
-    <button type="button" data-who="s" aria-pressed="false">Stores</button>
-    <button type="button" data-who="a" aria-pressed="false">The apps</button>
+</div>
+
+<div class="hf-body">
+<aside class="hf-side">
+  <nav class="hf-nav" aria-label="Help topics">
+    <p class="hf-label">Topics</p>
+    <a href="#buy" class="hsec-buy"><span class="dot" aria-hidden="true"></span><span>Choosing a set</span><span class="hc">11</span></a>
+    <a href="#order" class="hsec-order"><span class="dot" aria-hidden="true"></span><span>Ordering and delivery</span><span class="hc">10</span></a>
+    <a href="#returns" class="hsec-returns"><span class="dot" aria-hidden="true"></span><span>Returns and problems</span><span class="hc">4</span></a>
+    <a href="#play" class="hsec-play"><span class="dot" aria-hidden="true"></span><span>Playing OuiSi</span><span class="hc">9</span></a>
+    <a href="#groups" class="hsec-groups"><span class="dot" aria-hidden="true"></span><span>Schools, libraries and care</span><span class="hc">11</span></a>
+    <a href="#app" class="hsec-app"><span class="dot" aria-hidden="true"></span><span>The apps</span><span class="hc">18</span></a>
+    <a href="#ouisi-daily" class="sub"><span class="dot" aria-hidden="true"></span><span>OuiSi Daily</span><span class="hc">17</span></a>
+  </nav>
+  <div class="hf-who">
+    <p class="hf-label" id="hf-ask">Show answers&nbsp;for</p>
+    <div class="hf-chips" role="group" aria-labelledby="hf-ask">
+      <button type="button" data-who="all" aria-pressed="true">Everyone</button>
+      <button type="button" data-who="f" aria-pressed="false">Gift buyers</button>
+      <button type="button" data-who="t" aria-pressed="false">Teachers</button>
+      <button type="button" data-who="l" aria-pressed="false">Libraries</button>
+      <button type="button" data-who="c" aria-pressed="false">Memory care and therapy</button>
+      <button type="button" data-who="s" aria-pressed="false">Stores</button>
+      <button type="button" data-who="a" aria-pressed="false">The apps</button>
+    </div>
   </div>
-</div>
+</aside>
 
-<div class="hf-facts">
-  <div><span>Ships</span>Within 1 business day</div>
-  <div><span>US delivery</span>Usually 3–5 business days</div>
-  <div><span>Shipping</span>Free in the US over $50</div>
-  <div><span>Returns</span>Holiday orders through Jan 15</div>
-</div>
-
+<div class="hf-main">
 <p class="hf-count" aria-live="polite"></p>
 <div class="hf-none" hidden>
   <p><strong>Nothing matches that&nbsp;yet.</strong></p>
   <p>Write to <a href="mailto:info@ouisi.co">info@ouisi.co</a> and we'll answer within one business&nbsp;day.</p>
 </div>
 
-<section class="hsec hsec-buy" id="buy" aria-labelledby="buy-h">
-<h2 id="buy-h"><span class="dot" aria-hidden="true"></span>Choosing a&nbsp;set</h2>
+<div class="hf-top">
+  <p class="hf-label">Most asked</p>
+  <ul>
+    <li><a href="#when-will-my-order-arrive">When will my order&nbsp;arrive?</a></li>
+    <li><a href="#how-much-is-shipping">How much is&nbsp;shipping?</a></li>
+    <li><a href="#what-is-your-return-policy">What is your return&nbsp;policy?</a></li>
+    <li><a href="#what-s-the-difference-between-ouisi-original-and">What's the difference between OuiSi Original and OuiSi&nbsp;Nature?</a></li>
+    <li><a href="#how-many-sets-do-i-need">How many sets do I&nbsp;need?</a></li>
+    <li><a href="#do-you-take-purchase-orders">Do you take purchase&nbsp;orders?</a></li>
+  </ul>
+</div>
 
+<p class="hf-label hf-by">Everything else, by&nbsp;topic</p>
+<details class="hsec hsec-buy" id="buy">
+<summary><span class="dot" aria-hidden="true"></span><span class="ht"><h2>Choosing a&nbsp;set</h2><span class="hh"><span class="hn">11 questions</span> · Original or Nature, how many, ages, safety</span></span></summary>
+<div class="hbody">
 <details class="hq" id="what-is-ouisi" data-for="f t l c s">
 <summary><h3>What is&nbsp;OuiSi?</h3></summary>
 <div class="ha">
 <p>OuiSi is a set of 210 Photo Cards and a Guidebook of games and activities. Each card is a snippet of a larger photograph, and you play by finding cards that visually connect — by color, shape, pattern or idea. No reading is required, so anyone who can look can&nbsp;play.</p>
 </div>
 </details>
-
 <details class="hq" id="what-s-the-difference-between-ouisi-original-and" data-for="f t l c s">
 <summary><h3>What's the difference between OuiSi Original and OuiSi&nbsp;Nature?</h3></summary>
 <div class="ha">
@@ -128,14 +149,12 @@
 <p>If players especially enjoy the element of surprise, they will be delighted by the subtlety of OuiSi Original. Nature fans and children will especially enjoy the patterns and colors found in OuiSi&nbsp;Nature.</p>
 </div>
 </details>
-
 <details class="hq" id="can-i-play-the-two-sets-together" data-for="f t l c">
 <summary><h3>Can I play the two sets together?</h3></summary>
 <div class="ha">
 <p>Yes. Each set plays on its own, and they also work beautifully together, connecting nature and the everyday. The <a href="https://shop.ouisi.co/products/bestseller-bundle?utm_source=ouisi.co&amp;utm_medium=referral&amp;utm_campaign=help&amp;utm_content=bestseller-bundle">Bestseller Bundle</a> gets you both and saves $10 over buying them&nbsp;separately.</p>
 </div>
 </details>
-
 <details class="hq" id="how-many-sets-do-i-need" data-for="f t l c">
 <summary><h3>How many sets do I&nbsp;need?</h3></summary>
 <div class="ha">
@@ -147,190 +166,173 @@
 </ul>
 </div>
 </details>
-
 <details class="hq" id="what-ages-is-ouisi-for" data-for="f t c">
 <summary><h3>What ages is OuiSi&nbsp;for?</h3></summary>
 <div class="ha">
 <p>Ages 4 to 104, and we mean it. The creative activities are for ages 4 and up, and the competitive games are for 10 and up. Because there's no reading, young players play by looking — and don't be surprised if the kids at the table see connections the adults&nbsp;don't.</p>
 </div>
 </details>
-
 <details class="hq" id="how-many-people-can-play" data-for="f t l c">
 <summary><h3>How many people can&nbsp;play?</h3></summary>
 <div class="ha">
 <p>OuiSi is enjoyable solo, terrific for two, and works in groups of 2 to 12. We know of groups as large as 25 sharing a single&nbsp;set.</p>
 </div>
 </details>
-
 <details class="hq" id="what-s-inside-the-box" data-for="f t l c s">
 <summary><h3>What's inside the&nbsp;box?</h3></summary>
 <div class="ha">
 <p>210 Photo Cards and a Guidebook. The cards are 3" x 3", printed on extra-thick stock, so they're easier to pick up and built to last. They feel more like a stack of durable matte Polaroids than a deck of playing&nbsp;cards.</p>
 </div>
 </details>
-
 <details class="hq" id="are-the-sets-safety-tested" data-for="f t l s">
 <summary><h3>Are the sets safety&nbsp;tested?</h3></summary>
 <div class="ha">
 <p>Yes. OuiSi Original and OuiSi Nature have been extensively tested and comply with ASTM, EN-71 (European toy safety), and tests for phthalates and heavy&nbsp;metals.</p>
 </div>
 </details>
-
 <details class="hq" id="who-took-the-photos" data-for="f">
 <summary><h3>Who took the&nbsp;photos?</h3></summary>
 <div class="ha">
 <p>Most of the photos in OuiSi Original were taken by our founders, Paul and Kaz, in and around New York City. The photos in OuiSi Nature come from 16 nature and wildlife photographers around the world, all passionate about conservation. <a href="../portals/nature/photographers/">Meet the photographers</a>.</p>
 </div>
 </details>
-
 <details class="hq" id="where-are-the-sets-made" data-for="f s">
 <summary><h3>Where are the sets&nbsp;made?</h3></summary>
 <div class="ha">
 <p>They're manufactured in China. We looked hard for a domestic partner, but the print quality we found overseas was second to&nbsp;none.</p>
 </div>
 </details>
-
 <details class="hq" id="how-do-you-say-ouisi" data-for="f">
 <summary><h3>How do you say&nbsp;OuiSi?</h3></summary>
 <div class="ha">
 <p>"We see." OuiSi also means "yes-yes" in French and&nbsp;Spanish.</p>
 </div>
 </details>
+</div>
+</details>
 
-</section>
-
-<section class="hsec hsec-order" id="order" aria-labelledby="order-h">
-<h2 id="order-h"><span class="dot" aria-hidden="true"></span>Ordering and delivery</h2>
-
+<details class="hsec hsec-order" id="order">
+<summary><span class="dot" aria-hidden="true"></span><span class="ht"><h2>Ordering and delivery</h2><span class="hh"><span class="hn">10 questions</span> · Delivery, shipping, gifts, changes</span></span></summary>
+<div class="hbody">
+<div class="hf-facts">
+  <div><span>Ships</span>Within 1 business day</div>
+  <div><span>US delivery</span>Usually 3–5 business days</div>
+  <div><span>Shipping</span>Free in the US over $50</div>
+</div>
 <details class="hq" id="when-will-my-order-arrive" data-for="f t l c">
 <summary><h3>When will my order&nbsp;arrive?</h3></summary>
 <div class="ha">
 <p>We ship from the US within one business day, and US orders usually arrive in 3–5 business days. You'll get an email with a tracking link when it&nbsp;ships.</p>
 </div>
 </details>
-
 <details class="hq" id="how-much-is-shipping" data-for="f t l c">
 <summary><h3>How much is shipping?</h3></summary>
 <div class="ha">
 <p>Standard shipping is free in the US on orders over $50. Under $50, it's&nbsp;$4.95.</p>
 </div>
 </details>
-
 <details class="hq" id="where-do-you-ship" data-for="f t l c s">
 <summary><h3>Where do you&nbsp;ship?</h3></summary>
 <div class="ha">
 <p>To the US and Canada. Our UK store, shop.ouisi.co.uk, is sold out for now. We also ship to Hawaii, Alaska, Puerto Rico and military addresses, though these can take 10 days or&nbsp;more.</p>
 </div>
 </details>
-
 <details class="hq" id="will-i-pay-duties-in-canada" data-for="f t l c">
 <summary><h3>Will I pay duties in&nbsp;Canada?</h3></summary>
 <div class="ha">
 <p>It's possible, though it's been rare for single sets. Allow 10 days or more for the&nbsp;border.</p>
 </div>
 </details>
-
 <details class="hq" id="what-payment-methods-do-you-accept" data-for="f t l c">
 <summary><h3>What payment methods do you&nbsp;accept?</h3></summary>
 <div class="ha">
 <p>Credit and debit cards, Apple Pay and PayPal, chosen at checkout. If you don't see the method you'd like, email <a href="mailto:info@ouisi.co">info@ouisi.co</a>.</p>
 </div>
 </details>
-
 <details class="hq" id="how-do-i-buy-more-than-one-set" data-for="f t l c">
 <summary><h3>How do I buy more than one&nbsp;set?</h3></summary>
 <div class="ha">
 <p>Choose Add to cart rather than Buy it now, then change the quantity in your cart. The Buy it now, Apple Pay and Google Pay buttons only buy a single&nbsp;set.</p>
 </div>
 </details>
-
 <details class="hq" id="can-i-send-one-order-to-more-than-one-address" data-for="f c">
 <summary><h3>Can I send one order to more than one address?</h3></summary>
 <div class="ha">
 <p>No. Each address needs its own&nbsp;order.</p>
 </div>
 </details>
-
 <details class="hq" id="can-i-add-a-gift-note" data-for="f">
 <summary><h3>Can I add a gift&nbsp;note?</h3></summary>
 <div class="ha">
 <p>Not yet,&nbsp;sorry.</p>
 </div>
 </details>
-
 <details class="hq" id="will-the-recipient-see-the-price" data-for="f">
 <summary><h3>Will the recipient see the&nbsp;price?</h3></summary>
 <div class="ha">
 <p>No. We don't put a receipt in the&nbsp;package.</p>
 </div>
 </details>
-
 <details class="hq" id="can-i-cancel-or-change-my-order" data-for="f t l c">
 <summary><h3>Can I cancel or change my&nbsp;order?</h3></summary>
 <div class="ha">
 <p>If it hasn't shipped yet, usually yes. Email <a href="mailto:info@ouisi.co">info@ouisi.co</a> with your order number as soon as you can. Once it's on its way we can't change it, but we'll help you sort it&nbsp;out.</p>
 </div>
 </details>
+</div>
+</details>
 
-</section>
-
-<section class="hsec hsec-returns" id="returns" aria-labelledby="returns-h">
-<h2 id="returns-h"><span class="dot" aria-hidden="true"></span>Returns and problems</h2>
-
+<details class="hsec hsec-returns" id="returns">
+<summary><span class="dot" aria-hidden="true"></span><span class="ht"><h2>Returns and problems</h2><span class="hh"><span class="hn">4 questions</span> · Returns, damage, lost cards</span></span></summary>
+<div class="hbody">
 <details class="hq" id="what-is-your-return-policy" data-for="f t l c">
 <summary><h3>What is your return&nbsp;policy?</h3></summary>
 <div class="ha">
 <p>Unused sets in their original packaging can be returned within 30 days, and holiday orders (September–December) through January 15. Return shipping is paid by the buyer, and any shipping fee paid on the order isn't&nbsp;refunded.</p>
 </div>
 </details>
-
 <details class="hq" id="what-if-my-set-arrives-damaged" data-for="f t l c">
 <summary><h3>What if my set arrives damaged?</h3></summary>
 <div class="ha">
 <p>Email <a href="mailto:info@ouisi.co">info@ouisi.co</a> with your order number and a photo, and we'll send a replacement or refund you in full, including&nbsp;shipping.</p>
 </div>
 </details>
-
 <details class="hq" id="how-do-i-start-a-return" data-for="f t l c">
 <summary><h3>How do I start a&nbsp;return?</h3></summary>
 <div class="ha">
 <p>Email <a href="mailto:info@ouisi.co">info@ouisi.co</a> with "Returns" in the subject line, plus your order number, your name and the reason. We'll send instructions on where to ship it, and email you once it's received and&nbsp;refunded.</p>
 </div>
 </details>
-
 <details class="hq" id="what-if-we-lose-or-damage-some-cards" data-for="f t l c">
 <summary><h3>What if we lose or damage some&nbsp;cards?</h3></summary>
 <div class="ha">
 <p>No problem. Play doesn't depend on any particular card, so you can lose or damage some and the set is still 100%&nbsp;usable.</p>
 </div>
 </details>
+</div>
+</details>
 
-</section>
-
-<section class="hsec hsec-play" id="play" aria-labelledby="play-h">
-<h2 id="play-h"><span class="dot" aria-hidden="true"></span>Playing OuiSi</h2>
-
+<details class="hsec hsec-play" id="play">
+<summary><span class="dot" aria-hidden="true"></span><span class="ht"><h2>Playing OuiSi</h2><span class="hh"><span class="hn">9 questions</span> · Learning the games, languages, QR codes</span></span></summary>
+<div class="hbody">
 <details class="hq" id="how-do-i-learn-to-play" data-for="f t l c">
 <summary><h3>How do I learn to&nbsp;play?</h3></summary>
 <div class="ha">
 <p>Each set comes with its own Guidebook. You'll also find the games, step-by-step rules and videos on <a href="../how-to-play/">How to play</a>.</p>
 </div>
 </details>
-
 <details class="hq" id="is-there-a-winner" data-for="f t l">
 <summary><h3>Is there a&nbsp;winner?</h3></summary>
 <div class="ha">
 <p>Usually not. Most OuiSi play is collaborative: everyone adds to the board, and the fun is in the connections people find. For players 10 and up, OuiSi Original also has two competitive games: OuiSi Capture, where the whole team plays against a penalty pile, and Competitive OuiSinoes, for three to seven&nbsp;players.</p>
 </div>
 </details>
-
 <details class="hq" id="how-long-does-a-game-take" data-for="f t l">
 <summary><h3>How long does a game&nbsp;take?</h3></summary>
 <div class="ha">
 <p>As long as you like. The creative activities go at your own pace. OuiSi Capture takes 20 to 30 minutes, and Competitive OuiSinoes about&nbsp;20.</p>
 </div>
 </details>
-
 <details class="hq" id="tell-me-more-about-how-to-play" data-for="f t l c">
 <summary><h3>Tell me more about how to&nbsp;play?</h3></summary>
 <div class="ha">
@@ -338,28 +340,24 @@
 <p><strong>Paul Brillinger (Founder, CEO):</strong> "My favorite way to play is OuiSinoes and it's the first game in the Guidebook. It's a creative and visual riff on dominoes, where players take turns making Visual Connections between Photo Cards. I like to play with my siblings. We don't always see eye to eye, but this version of OuiSi actually celebrates how we each literally see the world&nbsp;differently!"</p>
 </div>
 </details>
-
 <details class="hq" id="is-the-guidebook-available-in-other-languages" data-for="f t l c">
 <summary><h3>Is the Guidebook available in other languages?</h3></summary>
 <div class="ha">
 <p>The printed Guidebook is in English. Online, the OuiSi Original Guidebook is also in French, Spanish, German and Ukrainian, on <a href="../how-to-play/#guidebooks">How to play</a>. The OuiSi Nature Guidebook is online in&nbsp;English.</p>
 </div>
 </details>
-
 <details class="hq" id="can-someone-who-doesn-t-speak-english-play" data-for="f t l c">
 <summary><h3>Can someone who doesn't speak English&nbsp;play?</h3></summary>
 <div class="ha">
 <p>Yes. The cards are pictures, so most people pick it up just by watching someone else&nbsp;play.</p>
 </div>
 </details>
-
 <details class="hq" id="how-do-the-qr-codes-on-ouisi-nature-cards-work" data-for="f t l">
 <summary><h3>How do the QR codes on OuiSi Nature cards&nbsp;work?</h3></summary>
 <div class="ha">
 <p>Scan the code on the back of any card with your phone's camera and open the link, and the card's page opens in the <a href="../portals/nature/">Nature learning portal</a>. Or type the number on the back of the card&nbsp;there.</p>
 </div>
 </details>
-
 <details class="hq" id="why-are-there-qr-codes-on-ouisi-nature-cards" data-for="f t l">
 <summary><h3>Why are there QR codes on OuiSi Nature&nbsp;cards?</h3></summary>
 <div class="ha">
@@ -368,7 +366,6 @@
 <p>It is our hope that the combination of offline play combined with optional online learning can foster the next generation of conservationists, nature lovers and protectors of our&nbsp;planet.</p>
 </div>
 </details>
-
 <details class="hq" id="how-is-ouisi-mindful" data-for="f c">
 <summary><h3>How is OuiSi mindful?</h3></summary>
 <div class="ha">
@@ -377,75 +374,66 @@
 <p><strong>Connection:</strong> The world is an intricately connected place, and Visual Connections are a way to experience that phenomenon. In fact, play OuiSi enough and you'll start making Visual Connections in your everyday&nbsp;life.</p>
 </div>
 </details>
+</div>
+</details>
 
-</section>
-
-<section class="hsec hsec-groups" id="groups" aria-labelledby="groups-h">
-<h2 id="groups-h"><span class="dot" aria-hidden="true"></span>Schools, libraries and&nbsp;care</h2>
-
+<details class="hsec hsec-groups" id="groups">
+<summary><span class="dot" aria-hidden="true"></span><span class="ht"><h2>Schools, libraries and&nbsp;care</h2><span class="hh"><span class="hn">11 questions</span> · Lessons, purchase orders, memory care</span></span></summary>
+<div class="hbody">
 <details class="hq" id="do-you-have-lesson-plans" data-for="t">
 <summary><h3>Do you have lesson&nbsp;plans?</h3></summary>
 <div class="ha">
 <p>Yes, free ones. Our teaching guides for grades K to 5 cover routines, language, writing, math, science, art and social-emotional learning, each with timings, words to start with and ways to adapt. Most work with either set; two need OuiSi Nature. Find them in <a href="../resources/teachers/">Teacher tools</a>.</p>
 </div>
 </details>
-
 <details class="hq" id="is-there-something-i-can-share-with-my-principal" data-for="t">
 <summary><h3>Is there something I can share with my principal?</h3></summary>
 <div class="ha">
 <p>Yes. Our <a href="../resources/teachers/OuiSi-for-Schools.pdf">one-page handout (PDF)</a> has 10 reasons for your classroom, the price and how to&nbsp;order.</p>
 </div>
 </details>
-
 <details class="hq" id="do-you-offer-a-teacher-discount" data-for="t">
 <summary><h3>Do you offer a teacher discount?</h3></summary>
 <div class="ha">
 <p>Yes, for educators buying out of pocket. Email <a href="mailto:info@ouisi.co">info@ouisi.co</a> and tell us a little about your school or classroom, and we'll send you a&nbsp;code.</p>
 </div>
 </details>
-
 <details class="hq" id="do-you-take-purchase-orders" data-for="t l c">
 <summary><h3>Do you take purchase&nbsp;orders?</h3></summary>
 <div class="ha">
 <p>Yes. Email your purchase order to <a href="mailto:info@ouisi.co">info@ouisi.co</a>. We ask for a minimum of 2 sets per purchase order, to cover the extra paperwork. We can also send an invoice and a&nbsp;W-9.</p>
 </div>
 </details>
-
 <details class="hq" id="can-we-order-tax-exempt" data-for="t l c">
 <summary><h3>Can we order tax-exempt?</h3></summary>
 <div class="ha">
 <p>Yes. Write to <a href="mailto:info@ouisi.co">info@ouisi.co</a> with your exemption certificate and we will set up the&nbsp;order.</p>
 </div>
 </details>
-
 <details class="hq" id="can-i-order-10-or-more-sets" data-for="t l c s">
 <summary><h3>Can I order 10 or more&nbsp;sets?</h3></summary>
 <div class="ha">
 <p>Yes. Ordering 10 or more sets for a school, a library or corporate gifts? Email <a href="mailto:info@ouisi.co">info@ouisi.co</a> for a custom&nbsp;quote.</p>
 </div>
 </details>
-
 <details class="hq" id="can-libraries-lend-ouisi-out" data-for="l">
 <summary><h3>Can libraries lend OuiSi&nbsp;out?</h3></summary>
 <div class="ha">
 <p>Yes. Missing or damaged cards don't affect play, so a set holds up to circulation. Ideas for storytime, conversation groups, teen programs and more are in <a href="../resources/libraries/">Library tools</a>.</p>
 </div>
 </details>
-
 <details class="hq" id="is-ouisi-used-in-memory-care" data-for="c">
 <summary><h3>Is OuiSi used in memory&nbsp;care?</h3></summary>
 <div class="ha">
 <p>Yes. OuiSi is an engaging, joyful and uncompetitive activity for people living with dementia or mild cognitive impairment, and those who care for them. Nothing on the box mentions dementia or cognitive decline. We know that this kind of labeling can be a real turn-off for some folks with dementia and/or cognitive decline. See <a href="https://shop.ouisi.co/pages/memory-care?utm_source=ouisi.co&amp;utm_medium=referral&amp;utm_campaign=help&amp;utm_content=ouisi-and-dementia-care">OuiSi and Dementia Care</a>, and <a href="https://shop.ouisi.co/blogs/how-we-see-a-blog-on-connection/ouisi-and-dementia?utm_source=ouisi.co&amp;utm_medium=referral&amp;utm_campaign=help&amp;utm_content=a-longer-post-on-using-ouisi-in-dementia-care">a longer post on using OuiSi in dementia care</a>.</p>
 </div>
 </details>
-
 <details class="hq" id="can-ouisi-be-adapted-for-patients-with-different" data-for="c">
 <summary><h3>Can OuiSi be adapted for patients with different abilities?</h3></summary>
 <div class="ha">
 <p>Absolutely! OuiSi's gameplay is flexible and can be adjusted to meet the needs of patients with varying motor or cognitive abilities. It can be as simple as observing the photos and guessing "what" something is, or you can get into more stimulating games like OuiSinoes. The Guidebook is full of ideas for meeting the needs of&nbsp;patients.</p>
 </div>
 </details>
-
 <details class="hq" id="what-professions-use-ouisi" data-for="t c">
 <summary><h3>What professions use&nbsp;OuiSi?</h3></summary>
 <div class="ha">
@@ -457,149 +445,149 @@
 <p><strong>Facilitators:</strong> Sometimes a room full of adults can be a bit stiff. But OuiSi can break the ice with some bite-sized creative sharing. When teammates can share and be curious about basic creative ideas, it builds a rapport for greater&nbsp;collaboration.</p>
 </div>
 </details>
-
 <details class="hq" id="do-you-sell-wholesale" data-for="s">
 <summary><h3>Do you sell wholesale?</h3></summary>
 <div class="ha">
 <p>Yes. Email <a href="mailto:info@ouisi.co">info@ouisi.co</a> and tell us about your store. We're also on <a href="https://www.faire.com/direct/ouisi">Faire</a>.</p>
 </div>
 </details>
+</div>
+</details>
 
-</section>
-
-<section class="hsec hsec-app" id="app" aria-labelledby="app-h">
-<h2 id="app-h"><span class="dot" aria-hidden="true"></span>The apps</h2>
-
+<details class="hsec hsec-app" id="app">
+<summary><span class="dot" aria-hidden="true"></span><span class="ht"><h2>The apps</h2><span class="hh"><span class="hn">18 questions</span> · OuiSi Daily</span></span></summary>
+<div class="hbody">
 <details class="hq" id="app-is-there-a-ouisi-app" data-for="a">
 <summary><h3>Is there a OuiSi&nbsp;app?</h3></summary>
 <div class="ha">
 <p>Two free iPhone apps are coming soon. OuiSi Daily gives you a new Photo Card to play with each day, so you can share what you see with others. OuiSi Photologue is a visual thread with friends, where each new photo responds to the last. See <a href="../apps/">the apps</a>.</p>
 </div>
 </details>
+<details class="happ" id="ouisi-daily">
+<summary><span class="happ-icon" aria-hidden="true">Daily</span><span class="ht"><span class="happ-name">OuiSi Daily</span><span class="hh">Free for iPhone · <span class="hn">17 questions</span></span></span></summary>
+<div class="happ-body">
 <div class="hgroup">
-<p class="hsub">OuiSi Daily</p>
-
+<p class="hsub">Getting started</p>
 <details class="hq" id="app-how-do-i-play" data-for="a">
 <summary><h3>How do I&nbsp;play?</h3></summary>
 <div class="ha">
 <p>Each day, everyone gets the same Photo Card. Find something in your day that Visually Connects with it, and take a photo. Tap the empty card under the Photo Card to start. The ? at the top right of the app shows&nbsp;examples.</p>
 </div>
 </details>
-
 <details class="hq" id="app-what-does-visually-connects-mean" data-for="a">
 <summary><h3>What does Visually Connects&nbsp;mean?</h3></summary>
 <div class="ha">
 <p>This looks like that. A similar shape, a matching color, a repeating pattern, even a feeling or vibe. There are no wrong&nbsp;answers.</p>
 </div>
 </details>
-
 <details class="hq" id="app-can-i-use-a-photo-i-already-have" data-for="a">
 <summary><h3>Can I use a photo I already&nbsp;have?</h3></summary>
 <div class="ha">
 <p>Yes. Tap the empty card, then Choose from&nbsp;Library.</p>
 </div>
 </details>
-
-<details class="hq" id="app-the-app-can-t-use-my-camera" data-for="a">
-<summary><h3>The app can't use my&nbsp;camera.</h3></summary>
-<div class="ha">
-<p>Open your iPhone's Settings, then Privacy &amp; Security, then Camera, and turn on OuiSi&nbsp;Daily.</p>
 </div>
-</details>
-
-<details class="hq" id="app-how-do-i-change-or-delete-my-photo" data-for="a">
-<summary><h3>How do I change or delete my&nbsp;photo?</h3></summary>
-<div class="ha">
-<p>Tap your photo. Edit Photo lets you zoom, move, straighten and turn it. Take a New Photo or Choose from Library replaces it. Delete Photo removes&nbsp;it.</p>
-</div>
-</details>
-
-<details class="hq" id="app-i-missed-a-day-can-i-still-answer-it" data-for="a">
-<summary><h3>I missed a day. Can I still answer&nbsp;it?</h3></summary>
-<div class="ha">
-<p>Yes, for 11 days. Tap Past Dailies at the top of the app, pick the day, and add your&nbsp;photo.</p>
-</div>
-</details>
-
+<div class="hgroup">
+<p class="hsub">Your photos</p>
 <details class="hq" id="app-where-are-my-photos-kept" data-for="a">
 <summary><h3>Where are my photos&nbsp;kept?</h3></summary>
 <div class="ha">
 <p>Only on your iPhone. There is no account and nothing is uploaded. Your photos are not included in iCloud Backup, and the app deletes each one once it is more than 11 days old. Deleting the app deletes them&nbsp;too.</p>
 </div>
 </details>
-
+<details class="hq" id="app-how-do-i-change-or-delete-my-photo" data-for="a">
+<summary><h3>How do I change or delete my&nbsp;photo?</h3></summary>
+<div class="ha">
+<p>Tap your photo. Edit Photo lets you zoom, move, straighten and turn it. Take a New Photo or Choose from Library replaces it. Delete Photo removes&nbsp;it.</p>
+</div>
+</details>
+<details class="hq" id="app-i-missed-a-day-can-i-still-answer-it" data-for="a">
+<summary><h3>I missed a day. Can I still answer&nbsp;it?</h3></summary>
+<div class="ha">
+<p>Yes, for 11 days. Tap Past Dailies at the top of the app, pick the day, and add your&nbsp;photo.</p>
+</div>
+</details>
 <details class="hq" id="app-how-do-i-delete-everything" data-for="a">
 <summary><h3>How do I delete everything?</h3></summary>
 <div class="ha">
 <p>Delete the app. That removes every photo and your signature. Nothing is kept by OuiSi, so there is nothing to ask us to&nbsp;delete.</p>
 </div>
 </details>
-
+</div>
+<div class="hgroup">
+<p class="hsub">Sharing</p>
 <details class="hq" id="app-how-do-i-keep-or-share-a-pair" data-for="a">
 <summary><h3>How do I keep or share a&nbsp;pair?</h3></summary>
 <div class="ha">
 <p>Tap Share / Save under your photo. Choose a shape (Tall, Portrait or Square), then tap Share / Save again and choose where to send or save it. A shared or saved picture is the only copy that lasts beyond 11&nbsp;days.</p>
 </div>
 </details>
-
 <details class="hq" id="app-what-are-the-two-tags-for" data-for="a">
 <summary><h3>What are the two tags&nbsp;for?</h3></summary>
 <div class="ha">
 <p>#OuiSiDaily collects everyone's pairs. The second tag belongs to one day (for example #OuiSiDaily_28Nov2026), so you can see how other people answered the same Photo Card. Tap the tags on the share screen to copy them, then paste them into your&nbsp;post.</p>
 </div>
 </details>
-
 <details class="hq" id="app-how-do-i-add-my-name-to-what-i-share" data-for="a">
 <summary><h3>How do I add my name to what I&nbsp;share?</h3></summary>
 <div class="ha">
 <p>Open the menu at the top left and choose Your Signature. It appears under the pair as "by @yourname". Leave it empty to share without a&nbsp;name.</p>
 </div>
 </details>
-
-<details class="hq" id="app-where-do-the-photo-cards-come-from" data-for="a">
-<summary><h3>Where do the Photo Cards come&nbsp;from?</h3></summary>
+</div>
+<div class="hgroup">
+<p class="hsub">If something&#39;s&nbsp;wrong</p>
+<details class="hq" id="app-the-app-can-t-use-my-camera" data-for="a">
+<summary><h3>The app can't use my&nbsp;camera.</h3></summary>
 <div class="ha">
-<p>Each one is a card from OuiSi Original, a set of 210 Photo&nbsp;Cards.</p>
+<p>Open your iPhone's Settings, then Privacy &amp; Security, then Camera, and turn on OuiSi&nbsp;Daily.</p>
 </div>
 </details>
-
 <details class="hq" id="app-the-photo-card-isn-t-loading" data-for="a">
 <summary><h3>The Photo Card isn't loading.</h3></summary>
 <div class="ha">
 <p>The app downloads each day's Photo Card from ouisi.co, so it needs an internet connection. Check your connection and open the app&nbsp;again.</p>
 </div>
 </details>
-
-<details class="hq" id="app-which-devices-does-it-work-on" data-for="a">
-<summary><h3>Which devices does it work&nbsp;on?</h3></summary>
-<div class="ha">
-<p>iPhone, with iOS 16 or&nbsp;later.</p>
-</div>
-</details>
-
-<details class="hq" id="app-is-it-free" data-for="a">
-<summary><h3>Is it&nbsp;free?</h3></summary>
-<div class="ha">
-<p>Yes. There are no in-app purchases, subscriptions or&nbsp;ads.</p>
-</div>
-</details>
-
-<details class="hq" id="app-who-is-it-for" data-for="a">
-<summary><h3>Who is it&nbsp;for?</h3></summary>
-<div class="ha">
-<p>People 13 and&nbsp;over.</p>
-</div>
-</details>
-
 <details class="hq" id="app-still-stuck" data-for="a">
 <summary><h3>Still stuck?</h3></summary>
 <div class="ha">
 <p>Questions about either app? Write to <a href="mailto:info@ouisi.co" class="lk mail">info@ouisi.co</a>. In OuiSi Daily you can also use Send Feedback in the&nbsp;menu.</p>
 </div>
 </details>
-
 </div>
-</section>
+<div class="hgroup">
+<p class="hsub">About the&nbsp;app</p>
+<details class="hq" id="app-which-devices-does-it-work-on" data-for="a">
+<summary><h3>Which devices does it work&nbsp;on?</h3></summary>
+<div class="ha">
+<p>iPhone, with iOS 16 or&nbsp;later.</p>
+</div>
+</details>
+<details class="hq" id="app-is-it-free" data-for="a">
+<summary><h3>Is it&nbsp;free?</h3></summary>
+<div class="ha">
+<p>Yes. There are no in-app purchases, subscriptions or&nbsp;ads.</p>
+</div>
+</details>
+<details class="hq" id="app-who-is-it-for" data-for="a">
+<summary><h3>Who is it&nbsp;for?</h3></summary>
+<div class="ha">
+<p>People 13 and&nbsp;over.</p>
+</div>
+</details>
+<details class="hq" id="app-where-do-the-photo-cards-come-from" data-for="a">
+<summary><h3>Where do the Photo Cards come&nbsp;from?</h3></summary>
+<div class="ha">
+<p>Each one is a card from OuiSi Original, a set of 210 Photo&nbsp;Cards.</p>
+</div>
+</details>
+</div>
+</div>
+</details>
+<div class="happ soon"><span class="happ-icon" aria-hidden="true">Photo</span><span class="ht"><span class="happ-name">OuiSi Photologue</span><span class="hh">Coming soon. Help arrives with the app.</span></span></div>
+</div>
+</details>
 
 <section class="hf-contact" id="contact">
   <div>
@@ -608,6 +596,8 @@
   </div>
   <a href="mailto:info@ouisi.co" class="btn light">info@ouisi.co</a>
 </section>
+</div>
+</div>
 </article>
 
 <!-- The three sets, as on the front door: added to Teacher Tools and every teaching guide 11-28 so a teacher can buy
@@ -661,6 +651,6 @@
   </div>
   <p class="fine">OuiSi® is a registered trademark. © 2026 OuiSi&nbsp;Inc.</p>
 </footer>
-<script src="../js/site.js?v=f1bff224"></script>
+<script src="../js/site.js?v=cfd730e6"></script>
 </body>
 </html>

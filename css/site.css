@@ -541,52 +541,99 @@ button.zoom.full{padding:0;background:none}
 .legal ul{padding-left:22px;margin:0 0 12px}
 .legal a{text-decoration:underline;text-underline-offset:3px}
 .legal .other{margin-top:32px;font-size:14px;color:var(--ink-2)}
-/* /help (12-01, Paul: layout A "filters and search"): every answer is in the page and opens without script (<details>);
-   site.js adds the search box and the "I'm asking as" filter, so .hf-tools shows only when it runs */
-.help-faq{max-width:880px;margin:0 auto;padding:48px var(--gutter) 88px;text-align:left}
-.help-faq h1{font-size:var(--h1);margin:0}
-.hf-tools{display:none;margin-top:24px}
-.js .hf-tools{display:block}
-.hf-search{position:relative}
-.hf-search svg{position:absolute;left:16px;top:18px;color:var(--ink-2);pointer-events:none}
-.hf-search input{width:100%;box-sizing:border-box;height:56px;padding:0 16px 0 48px;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:1px solid #b9b7b2;border-radius:8px;-webkit-appearance:none;appearance:none}
+/* /help (12-01 layout A; 12-02 Paul: D + E + F): topics fold on a phone, "Most asked" on top, the apps nest
+   (OuiSi Daily inside The apps), and from 1000px a side list of topics. Every answer is a <details>, so it all opens
+   without script; site.js adds search, "Show answers for", opening by link, and one topic at a time on desktop.
+   #app and each answer's id are the App Store's Support URL: keep them. */
+.help-faq{max-width:1200px;margin:0 auto;padding:40px var(--gutter) 88px;text-align:left}
+.hf-head h1{font-size:var(--h1);margin:0}
+.hf-search{position:relative;margin-top:20px;display:none}
+.js .hf-search{display:block}
+.hf-search svg{position:absolute;left:16px;top:16px;color:var(--ink-2);pointer-events:none}
+.hf-search input{width:100%;box-sizing:border-box;height:52px;padding:0 16px 0 48px;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:1px solid #b9b7b2;border-radius:8px;-webkit-appearance:none;appearance:none}
 .hf-search input::placeholder{color:var(--ink-2)}
 .hf-search input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-.hf-ask{margin:24px 0 10px;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink-2)}
+.hf-label{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink-2)}
+.hf-nav{display:none}
+.hf-who{display:none;margin-top:20px}
+.js .hf-who{display:block}
 .hf-chips{display:flex;flex-wrap:wrap;gap:8px}
-.hf-chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #b9b7b2;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.hf-chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #b9b7b2;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .hf-chips button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
 .hf-chips button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-.hf-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:28px}
-.hf-facts div{background:var(--cream);border-radius:12px;padding:14px 16px;font-weight:700;line-height:1.35}
-.hf-facts span{display:block;margin-bottom:4px;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink-2)}
-.hf-count{margin:32px 0 0;font-size:16px;color:var(--ink-2)}
+.hf-count{margin:24px 0 0;font-size:16px;color:var(--ink-2)}
 .hf-count:empty{display:none}
 .hf-none{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px}
 .hf-none p{margin:0}.hf-none p+p{margin-top:6px}
-.hsec{margin-top:40px;scroll-margin-top:calc(var(--hdr-h) + 16px)}
-.hsec h2{display:flex;align-items:center;gap:12px;margin:0;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:var(--h5);line-height:1.2;letter-spacing:-.3px}
-.hsec .dot{width:14px;height:14px;border-radius:50%;flex:none}
+.hf-top{margin-top:24px;background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(40,40,40,.08);padding:18px 20px 8px}
+.hf-top ul{list-style:none;margin:0;padding:0}
+.hf-top li{border-top:1px solid var(--line)}
+.hf-top a{display:flex;align-items:center;min-height:48px;padding:10px 28px 10px 0;box-sizing:border-box;color:var(--ink);font-weight:600;line-height:1.4;text-decoration:none;position:relative}
+.hf-top a::after{content:"\2192";position:absolute;right:2px;color:#4F6D3D;font-weight:400}
+.hf-top a:hover{color:var(--green)}
+.hf-by{margin-top:32px}
+.searching .hf-top,.searching .hf-by,.filtering .hf-top,.filtering .hf-by{display:none}
+.hsec{border-top:1px solid var(--line);scroll-margin-top:calc(var(--hdr-h) + 16px)}
+.hsec:last-of-type{border-bottom:1px solid var(--line)}
+.hsec>summary,.happ>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 2px;box-sizing:border-box}
+.hsec>summary::-webkit-details-marker,.happ>summary::-webkit-details-marker{display:none}
+.hsec>summary::after,.happ>summary::after{content:"";flex:none;width:9px;height:9px;margin:0 6px 4px;border-right:2px solid #4F6D3D;border-bottom:2px solid #4F6D3D;transform:rotate(45deg);transition:transform .2s}
+.hsec[open]>summary::after,.happ[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.hsec>summary:focus-visible,.happ>summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.ht{flex:1;min-width:0}
+.hsec h2{margin:0;font-size:var(--h5);line-height:1.2;letter-spacing:-.3px}
+.hh{display:block;margin-top:2px;font-size:14px;color:var(--ink-2)}
+.help-faq .dot{width:14px;height:14px;border-radius:50%;flex:none;display:inline-block}
 .hsec-buy .dot{background:#6ba539}.hsec-order .dot{background:#59cbe8}.hsec-returns .dot{background:#ff8d6d}
 .hsec-play .dot{background:#f9e267;box-shadow:inset 0 0 0 1px #c9b23f}.hsec-groups .dot{background:#dd7fd3}.hsec-app .dot{background:#5c88da}
-.hsub{margin:28px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink-2)}
-.hq{border-bottom:1px solid var(--line);scroll-margin-top:calc(var(--hdr-h) + 16px)}
-.hq>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;min-height:56px;padding:12px 4px;box-sizing:border-box}
+.hbody{padding:0 0 20px 26px}
+.hf-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:4px 0 8px}
+.hf-facts div{background:var(--cream);border-radius:12px;padding:12px 14px;font-weight:700;line-height:1.35}
+.hf-facts span{display:block;margin-bottom:4px;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink-2)}
+.hq{border-top:1px solid #ebeae6;scroll-margin-top:calc(var(--hdr-h) + 16px)}
+.hq>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;min-height:52px;padding:10px 2px;box-sizing:border-box}
 .hq>summary::-webkit-details-marker{display:none}
 .hq>summary h3{flex:1;margin:0;font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:0;line-height:1.4}
 .hq>summary::after{content:"+";flex:none;width:20px;text-align:center;font-size:24px;font-weight:400;line-height:1;color:#4F6D3D}
 .hq[open]>summary::after{content:"\2212"}
 .hq>summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-.ha{padding:0 36px 20px 4px;line-height:1.7}
+.ha{padding:0 32px 18px 2px;line-height:1.7;overflow-wrap:anywhere}
 .ha p{margin:0 0 12px}.ha p:last-child,.ha ul:last-child{margin-bottom:0}
 .ha ul{padding-left:22px;margin:0 0 12px}.ha li{margin-bottom:6px}
 .ha a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
-.hf-contact{margin-top:56px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;background:var(--green);color:#fff;border-radius:12px;padding:32px}
+.happ{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;scroll-margin-top:calc(var(--hdr-h) + 16px)}
+.happ>summary{padding:14px 16px;border-radius:12px}
+.happ[open]>summary{background:#eef4e8;border-radius:12px 12px 0 0}
+.happ.soon{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.happ-icon{width:44px;height:44px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--green-2);color:#101820;font-family:var(--display);font-weight:700;font-size:12px}
+.happ.soon .happ-icon{background:#e5e1e6;color:var(--ink-2);font-size:11px}
+.happ-name{display:block;font-family:var(--display);font-weight:700;font-size:20px;letter-spacing:-.2px}
+.happ-body{padding:0 16px 12px}
+@media (max-width:400px){.hbody{padding-left:0}.happ-body{padding:0 12px 10px}.happ>summary,.happ.soon{padding:12px}.ha{padding-right:8px}}   /* the narrowest phones (a large page zoom): no indent, so nested answers keep their width */
+.hsub{margin:18px 0 4px;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink-2)}
+.hf-contact{margin-top:48px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;background:var(--green);color:#fff;border-radius:12px;padding:32px}
 .hf-contact>div{flex:1 1 300px}
 .hf-contact h2{margin:0;font-size:var(--h5);line-height:1.2;letter-spacing:-.3px;color:#fff}
 .hf-contact p{margin:8px 0 0;line-height:1.6}
 .hf-contact a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .hf-contact a.btn{--b:255,255,255;color:var(--green);text-decoration:none}
+@media (min-width:1000px){
+  .hf-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
+  .hf-head .hf-search{flex:0 1 460px;margin:0}
+  .hf-body{display:grid;grid-template-columns:280px minmax(0,1fr);gap:56px;margin-top:40px;align-items:start}
+  .hf-side{position:sticky;top:calc(var(--hdr-h) + 24px)}
+  .hf-nav{display:block}
+  .hf-nav a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:8px;color:var(--ink);font-weight:600;text-decoration:none}
+  .hf-nav a.sub{margin-left:24px;font-size:15px}
+  .hf-nav a.sub .dot{background:none}
+  .hf-nav a:hover{background:#f1f0ec}
+  .hf-nav a[aria-current="true"]{background:#eef4e8}
+  .hf-nav .hc{margin-left:auto;font-size:14px;font-weight:400;color:var(--ink-2)}
+  .hf-who{margin-top:28px}
+  .hf-who .hf-chips button{min-height:36px;padding:0 14px;font-size:14px}
+  .hf-count{margin-top:0}
+  .hf-top{margin-top:0}
+}
 .app-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px}
 
 /* ---------- ≥741: the shop's tablet step — larger type, 40px gutter, buttons side by side ---------- */
