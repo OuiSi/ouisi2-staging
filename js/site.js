@@ -363,4 +363,53 @@
     viewer.querySelector('.v-close').addEventListener('click', function () { viewer.close(); });
     viewer.addEventListener('click', function (e) { if (e.target === viewer || e.target.classList.contains('v-stage')) viewer.close(); });
   }
+
+  // /help: the search box and the "I'm asking as" filter (Paul, 12-01: layout A). Every answer is already in the page as a
+  // <details>, so without this script nothing is lost: the tools stay hidden and the answers still open and close.
+  var faq = document.querySelector('.help-faq');
+  if (faq) {
+    var qs = [].slice.call(faq.querySelectorAll('.hq'));
+    var secs = [].slice.call(faq.querySelectorAll('.hsec'));
+    var input = document.getElementById('hf-q');
+    var chips = [].slice.call(faq.querySelectorAll('.hf-chips button'));
+    var countEl = faq.querySelector('.hf-count');
+    var none = faq.querySelector('.hf-none');
+    var who = 'all';
+    var norm = function (t) { return t.replace(/ /g, ' ').replace(/[‘’]/g, "'").toLowerCase(); };
+    var texts = qs.map(function (d) { return norm(d.textContent); });
+    var userOpen = qs.map(function (d) { return d.open; });
+    var labels = { all: '', f: 'buying a gift', t: 'teachers', l: 'libraries', c: 'memory care and therapy', s: 'stores', a: 'the OuiSi Daily app' };
+    var apply = function () {
+      var q = norm(input.value.trim());
+      var shown = 0;
+      qs.forEach(function (d, i) {
+        var tags = (d.getAttribute('data-for') || '').split(' ');
+        var ok = (who === 'all' || tags.indexOf(who) >= 0) && (!q || texts[i].indexOf(q) >= 0);
+        d.hidden = !ok;
+        if (ok) shown++;
+        d.open = q && ok ? true : userOpen[i];
+      });
+      secs.forEach(function (s) { s.hidden = !s.querySelector('.hq:not([hidden])'); });
+      none.hidden = shown > 0;
+      var n = shown === 1 ? '1 answer' : shown + ' answers';
+      countEl.textContent = q ? n + ' for “' + input.value.trim() + '”' + (who === 'all' ? '' : ', for ' + labels[who])
+        : (who === 'all' ? '' : n + ' for ' + labels[who]);
+    };
+    qs.forEach(function (d, i) { d.addEventListener('toggle', function () { if (!input.value.trim()) userOpen[i] = d.open; }); });
+    input.addEventListener('input', apply);
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        who = c.getAttribute('data-who');
+        chips.forEach(function (o) { o.setAttribute('aria-pressed', o === c ? 'true' : 'false'); });
+        apply();
+      });
+    });
+    // a link straight to one answer (/help/#when-will-my-order-arrive) opens it
+    var openHash = function () {
+      var t = location.hash && document.getElementById(location.hash.slice(1));
+      if (t && t.classList.contains('hq')) { t.open = true; userOpen[qs.indexOf(t)] = true; }
+    };
+    window.addEventListener('hashchange', openHash);
+    openHash();
+  }
 })();

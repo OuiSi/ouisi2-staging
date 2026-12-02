@@ -541,6 +541,51 @@ button.zoom.full{padding:0;background:none}
 .legal ul{padding-left:22px;margin:0 0 12px}
 .legal a{text-decoration:underline;text-underline-offset:3px}
 .legal .other{margin-top:32px;font-size:14px;color:var(--ink-2)}
+/* /help (12-01, Paul: layout A "filters and search"): every answer is in the page and opens without script (<details>);
+   site.js adds the search box and the "I'm asking as" filter, so .hf-tools shows only when it runs */
+.help-faq{max-width:880px;margin:0 auto;padding:48px var(--gutter) 88px;text-align:left}
+.help-faq h1{font-size:var(--h1);margin:0}
+.hf-tools{display:none;margin-top:24px}
+.js .hf-tools{display:block}
+.hf-search{position:relative}
+.hf-search svg{position:absolute;left:16px;top:18px;color:var(--ink-2);pointer-events:none}
+.hf-search input{width:100%;box-sizing:border-box;height:56px;padding:0 16px 0 48px;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:1px solid #b9b7b2;border-radius:8px;-webkit-appearance:none;appearance:none}
+.hf-search input::placeholder{color:var(--ink-2)}
+.hf-search input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.hf-ask{margin:24px 0 10px;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink-2)}
+.hf-chips{display:flex;flex-wrap:wrap;gap:8px}
+.hf-chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #b9b7b2;background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.hf-chips button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.hf-chips button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.hf-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:28px}
+.hf-facts div{background:var(--cream);border-radius:12px;padding:14px 16px;font-weight:700;line-height:1.35}
+.hf-facts span{display:block;margin-bottom:4px;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink-2)}
+.hf-count{margin:32px 0 0;font-size:16px;color:var(--ink-2)}
+.hf-count:empty{display:none}
+.hf-none{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px}
+.hf-none p{margin:0}.hf-none p+p{margin-top:6px}
+.hsec{margin-top:40px;scroll-margin-top:calc(var(--hdr-h) + 16px)}
+.hsec h2{display:flex;align-items:center;gap:12px;margin:0;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:var(--h5);line-height:1.2;letter-spacing:-.3px}
+.hsec .dot{width:14px;height:14px;border-radius:50%;flex:none}
+.hsec-buy .dot{background:#6ba539}.hsec-order .dot{background:#59cbe8}.hsec-returns .dot{background:#ff8d6d}
+.hsec-play .dot{background:#f9e267;box-shadow:inset 0 0 0 1px #c9b23f}.hsec-groups .dot{background:#dd7fd3}.hsec-app .dot{background:#5c88da}
+.hq{border-bottom:1px solid var(--line);scroll-margin-top:calc(var(--hdr-h) + 16px)}
+.hq>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;min-height:56px;padding:12px 4px;box-sizing:border-box}
+.hq>summary::-webkit-details-marker{display:none}
+.hq>summary h3{flex:1;margin:0;font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:0;line-height:1.4}
+.hq>summary::after{content:"+";flex:none;width:20px;text-align:center;font-size:24px;font-weight:400;line-height:1;color:#4F6D3D}
+.hq[open]>summary::after{content:"\2212"}
+.hq>summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.ha{padding:0 36px 20px 4px;line-height:1.7}
+.ha p{margin:0 0 12px}.ha p:last-child,.ha ul:last-child{margin-bottom:0}
+.ha ul{padding-left:22px;margin:0 0 12px}.ha li{margin-bottom:6px}
+.ha a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+.hf-contact{margin-top:56px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;background:var(--green);color:#fff;border-radius:12px;padding:32px}
+.hf-contact>div{flex:1 1 300px}
+.hf-contact h2{margin:0;font-size:var(--h5);line-height:1.2;letter-spacing:-.3px;color:#fff}
+.hf-contact p{margin:8px 0 0;line-height:1.6}
+.hf-contact a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.hf-contact a.btn{--b:255,255,255;color:var(--green);text-decoration:none}
 .app-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px}
 
 /* ---------- ≥741: the shop's tablet step — larger type, 40px gutter, buttons side by side ---------- */
