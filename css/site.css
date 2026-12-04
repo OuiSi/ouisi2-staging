@@ -606,6 +606,7 @@ button.zoom.full{padding:0;background:none}
 .happ-body{padding:0 16px 12px}
 @media (max-width:400px){.hbody{padding-left:0}.happ-body{padding:0 12px 10px}.happ>summary,.happ.soon{padding:12px}.ha{padding-right:8px}}   /* the narrowest phones (a large page zoom): no indent, so nested answers keep their width */
 .hsub{margin:18px 0 4px;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink-2)}
+.happ-get{margin:16px 0 0}   /* OuiSi Daily on the App Store (12-04) */
 .hf-contact{margin-top:48px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;background:var(--green);color:#fff;border-radius:12px;padding:32px}
 .hf-contact>div{flex:1 1 300px}
 .hf-contact h2{margin:0;font-size:var(--h5);line-height:1.2;letter-spacing:-.3px;color:#fff}
